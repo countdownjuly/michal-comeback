@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Michal Comeback</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      font-family: Arial, sans-serif;
+      background: radial-gradient(circle at top left, #1f3a7a 0%, transparent 35%),
+                  radial-gradient(circle at right, #063d5a 0%, transparent 28%),
+                  linear-gradient(135deg, #030817, #07142e 60%, #130a2a 100%);
+      color: #ffffff;
+    }
+    .wrap {
+      min-height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      box-sizing: border-box;
+    }
+    .card {
+      width: 100%;
+      max-width: 960px;
+      border-radius: 28px;
+      padding: 34px 22px 26px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.14);
+      box-shadow: 0 18px 50px rgba(0,0,0,0.35);
+      text-align: center;
+    }
+    .title {
+      font-size: 58px;
+      font-weight: bold;
+      letter-spacing: 10px;
+      line-height: 1.02;
+      text-transform: uppercase;
+      margin: 0;
+    }
+    .zone {
+      margin-top: 18px;
+      font-size: 22px;
+      letter-spacing: 8px;
+      font-weight: bold;
+      opacity: 0.85;
+      text-transform: uppercase;
+    }
+    .grid {
+      margin-top: 34px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    .box {
+      background: rgba(255,255,255,0.09);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 22px;
+      padding: 28px 10px 22px;
+    }
+    .num {
+      font-size: 76px;
+      font-weight: bold;
+      line-height: 1;
+    }
+    .label {
+      margin-top: 14px;
+      font-size: 20px;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      opacity: 0.82;
+    }
+    .done {
+      display: none;
+      margin-top: 26px;
+      font-size: 42px;
+      font-weight: bold;
+      letter-spacing: 8px;
+      text-transform: uppercase;
+    }
+    @media (max-width: 900px) {
+      .title { font-size: 44px; letter-spacing: 6px; }
+      .zone { font-size: 18px; letter-spacing: 5px; }
+      .num { font-size: 58px; }
+      .label { font-size: 16px; letter-spacing: 4px; }
+    }
+    @media (max-width: 640px) {
+      .grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .title { font-size: 34px; letter-spacing: 4px; }
+      .zone { font-size: 16px; letter-spacing: 4px; }
+      .num { font-size: 52px; }
+      .label { font-size: 15px; letter-spacing: 3px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <h1 class="title">Michal<br>Comeback</h1>
+      <div class="zone">BST</div>
+
+      <div class="grid" id="countdown">
+        <div class="box"><div class="num" id="days">0</div><div class="label">Days</div></div>
+        <div class="box"><div class="num" id="hours">00</div><div class="label">Hours</div></div>
+        <div class="box"><div class="num" id="minutes">00</div><div class="label">Minutes</div></div>
+        <div class="box"><div class="num" id="seconds">00</div><div class="label">Seconds</div></div>
+      </div>
+
+      <div class="done" id="done">Live</div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var targetTime = Date.UTC(2026, 6, 6, 8, 0, 0);
+
+      var daysEl = document.getElementById('days');
+      var hoursEl = document.getElementById('hours');
+      var minutesEl = document.getElementById('minutes');
+      var secondsEl = document.getElementById('seconds');
+      var countdownEl = document.getElementById('countdown');
+      var doneEl = document.getElementById('done');
+
+      function pad(n) {
+        return n < 10 ? '0' + n : String(n);
+      }
+
+      function tick() {
+        var now = new Date().getTime();
+        var diff = targetTime - now;
+
+        if (diff <= 0) {
+          countdownEl.style.display = 'none';
+          doneEl.style.display = 'block';
+          return;
+        }
+
+        var totalSeconds = Math.floor(diff / 1000);
+        var days = Math.floor(totalSeconds / 86400);
+        var hours = Math.floor((totalSeconds % 86400) / 3600);
+        var minutes = Math.floor((totalSeconds % 3600) / 60);
+        var seconds = totalSeconds % 60;
+
+        daysEl.innerHTML = String(days);
+        hoursEl.innerHTML = pad(hours);
+        minutesEl.innerHTML = pad(minutes);
+        secondsEl.innerHTML = pad(seconds);
+      }
+
+      tick();
+      setInterval(tick, 1000);
+    })();
+  </script>
+</body>
+</html>
